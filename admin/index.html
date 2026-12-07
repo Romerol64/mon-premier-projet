@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration — Amicale Laïque Echirolles Rugby</title>
+<link rel="icon" type="image/png" href="../assets/logo-club.png">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+<header class="admin-topbar">
+  <img src="../assets/logo-club.png" alt="" class="admin-logo">
+  <span>Administration du site — A.L.E. Rugby</span>
+  <button id="btn-logout" class="btn btn-outline-dark" hidden>Se déconnecter</button>
+</header>
+
+<main class="admin-main">
+
+  <!-- ===================== ÉCRAN DE CONNEXION ===================== -->
+  <section id="vue-connexion" class="admin-card admin-card-narrow">
+    <h1>Connexion administrateur</h1>
+    <p class="admin-hint">Réservé aux personnes autorisées par le bureau du club. Besoin d'un accès ? Contactez un administrateur actuel.</p>
+
+    <form id="form-connexion">
+      <label for="email">Adresse email</label>
+      <input type="email" id="email" required autocomplete="username">
+
+      <label for="mot-de-passe">Mot de passe</label>
+      <input type="password" id="mot-de-passe" required autocomplete="current-password">
+
+      <button type="submit" class="btn btn-blue">Se connecter</button>
+      <p id="erreur-connexion" class="admin-erreur" hidden></p>
+    </form>
+  </section>
+
+  <!-- ===================== TABLEAU DE BORD ===================== -->
+  <section id="vue-tableau-de-bord" hidden>
+
+    <div class="admin-tabs">
+      <button type="button" class="admin-tab admin-tab-principal active" data-tab="actus">Actualités</button>
+      <button type="button" class="admin-tab admin-tab-principal" data-tab="albums">Albums photos</button>
+      <button type="button" class="admin-tab admin-tab-principal" data-tab="contenu">Contenu du site</button>
+    </div>
+
+    <div id="onglet-actus" class="admin-tab-panel">
+      <div class="admin-card">
+        <h1>Actualités du club</h1>
+        <p class="admin-hint">Ce que vous publiez ici apparaît automatiquement dans la section "Actualités" du site, dans l'ordre du plus récent au plus ancien.</p>
+        <button id="btn-nouvelle-actu" class="btn btn-blue">+ Nouvelle actualité</button>
+      </div>
+
+      <div id="liste-actualites" class="admin-liste"></div>
+    </div>
+
+    <div id="onglet-albums" class="admin-tab-panel" hidden>
+      <div class="admin-card">
+        <h1>Albums photos</h1>
+        <p class="admin-hint">Créez un album par match ou par événement, puis ajoutez-y toutes les photos. Elles sont automatiquement compressées à l'envoi pour économiser l'espace de stockage, sans perte visible.</p>
+        <button id="btn-nouvel-album" class="btn btn-blue">+ Nouvel album</button>
+      </div>
+
+      <div id="liste-albums" class="admin-liste"></div>
+    </div>
+
+    <div id="onglet-contenu" class="admin-tab-panel" hidden>
+      <div class="admin-card">
+        <h1>Contenu du site</h1>
+        <p class="admin-hint">Organigramme, tarifs, horaires, partenaires, équipes, palmarès, valeurs du club et grands textes du site — tout ce qui est modifié ici se met à jour automatiquement sur les pages publiques.</p>
+      </div>
+
+      <div class="admin-tabs admin-tabs-secondaires">
+        <button type="button" class="admin-tab admin-tab-contenu active" data-section="organigramme">Organigramme</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="tarifs">Tarifs</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="horaires">Horaires</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="partenaires">Partenaires</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="equipes">Équipes</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="palmares">Palmarès</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="valeurs">Valeurs du club</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="pages_equipe">Pages équipes</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="documents">Documents</button>
+        <button type="button" class="admin-tab admin-tab-contenu" data-section="textes">Grands textes</button>
+      </div>
+
+      <div id="contenu-liste-wrapper">
+        <button id="btn-nouvel-item-contenu" class="btn btn-blue btn-ajouter-contenu">+ Ajouter</button>
+        <div id="liste-contenu" class="admin-liste"></div>
+      </div>
+
+      <div id="contenu-textes-wrapper" hidden></div>
+    </div>
+
+  </section>
+
+  <!-- ===================== FORMULAIRE ACTU (création / édition) ===================== -->
+  <section id="vue-formulaire-actu" class="admin-card admin-card-narrow" hidden>
+    <h1 id="titre-formulaire-actu">Nouvelle actualité</h1>
+
+    <form id="form-actu">
+      <input type="hidden" id="actu-id">
+
+      <label for="actu-titre">Titre</label>
+      <input type="text" id="actu-titre" required placeholder="Ex : Victoire des seniors contre le RC Voiron">
+
+      <label for="actu-contenu">Texte</label>
+      <textarea id="actu-contenu" rows="8" required placeholder="Racontez l'actualité ici..."></textarea>
+
+      <label for="actu-image">Image (facultatif)</label>
+      <input type="file" id="actu-image" accept="image/*">
+      <img id="actu-image-apercu" class="admin-image-apercu" hidden alt="Aperçu">
+
+      <label class="admin-checkbox">
+        <input type="checkbox" id="actu-publie" checked>
+        Publier immédiatement (décochez pour enregistrer en brouillon)
+      </label>
+
+      <div class="admin-form-actions">
+        <button type="submit" class="btn btn-blue">Enregistrer</button>
+        <button type="button" id="btn-annuler-actu" class="btn btn-outline-dark">Annuler</button>
+      </div>
+      <p id="erreur-actu" class="admin-erreur" hidden></p>
+    </form>
+  </section>
+
+  <!-- ===================== FORMULAIRE ALBUM (création / édition) ===================== -->
+  <section id="vue-formulaire-album" class="admin-card admin-card-narrow" hidden>
+    <h1 id="titre-formulaire-album">Nouvel album</h1>
+
+    <form id="form-album">
+      <input type="hidden" id="album-id">
+
+      <label for="album-titre">Titre de l'album</label>
+      <input type="text" id="album-titre" required placeholder="Ex : Seniors vs RC Voiron — 12 octobre 2025">
+
+      <label for="album-description">Description (facultatif)</label>
+      <textarea id="album-description" rows="3" placeholder="Quelques mots sur ce match ou cet événement..."></textarea>
+
+      <label class="admin-checkbox">
+        <input type="checkbox" id="album-publie" checked>
+        Publier immédiatement (décochez pour enregistrer en brouillon)
+      </label>
+
+      <div class="admin-form-actions">
+        <button type="submit" class="btn btn-blue">Enregistrer l'album</button>
+        <button type="button" id="btn-annuler-album" class="btn btn-outline-dark">Annuler</button>
+      </div>
+      <p id="erreur-album" class="admin-erreur" hidden></p>
+      <p id="succes-album" class="admin-succes" hidden></p>
+    </form>
+
+    <div id="section-photos-album" class="admin-photos-section" hidden>
+      <h2>Photos de l'album</h2>
+      <p class="admin-hint">Sélectionnez autant de photos que vous voulez (elles sont compressées automatiquement). L'envoi peut prendre quelques instants selon le nombre de photos et votre connexion.</p>
+
+      <input type="file" id="album-photos-input" accept="image/*" multiple>
+      <p id="album-photos-progression" class="admin-hint" hidden></p>
+
+      <div id="grille-photos-album" class="admin-photos-grille"></div>
+    </div>
+  </section>
+
+  <!-- ===================== FORMULAIRE CONTENU (générique) ===================== -->
+  <section id="vue-formulaire-contenu" class="admin-card admin-card-narrow" hidden>
+    <h1 id="titre-formulaire-contenu">Ajouter</h1>
+
+    <form id="form-contenu">
+      <input type="hidden" id="contenu-id">
+      <div id="contenu-form-champs"></div>
+
+      <label for="contenu-ordre">Ordre d'affichage</label>
+      <input type="number" id="contenu-ordre" value="1" min="1" step="1">
+
+      <label class="admin-checkbox">
+        <input type="checkbox" id="contenu-publie" checked>
+        Visible sur le site (décochez pour masquer sans supprimer)
+      </label>
+
+      <div class="admin-form-actions">
+        <button type="submit" class="btn btn-blue">Enregistrer</button>
+        <button type="button" id="btn-annuler-contenu" class="btn btn-outline-dark">Annuler</button>
+      </div>
+      <p id="erreur-contenu" class="admin-erreur" hidden></p>
+    </form>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/image-utils.js"></script>
+<script src="../js/admin.js"></script>
+<script src="../js/admin-albums.js"></script>
+<script src="../js/admin-contenu.js"></script>
+</body>
+</html>

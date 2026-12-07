@@ -1,11 +1,620 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Mon premier projet</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amicale Laïque Echirolles Rugby — A.L.E. Rugby</title>
+<meta name="description" content="Amicale Laïque Echirolles Rugby : club de rugby à Echirolles. École de rugby, seniors, féminines, loisirs. Rejoignez la mêlée.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="assets/logo-club.png">
+<link rel="apple-touch-icon" href="assets/logo-club.png">
+
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Bonjour, je code ! 🎉</h1>
-    <p>Ceci est ma toute première page web.</p>
+
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="header">
+  <div class="header-inner container">
+    <a href="#accueil" class="brand">
+      <img src="assets/logo-club.png" alt="Amicale Laïque Echirolles Rugby" class="crest">
+      <span class="brand-text">
+        <strong>AL Echirolles</strong>
+        <em>Rugby</em>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#club">Le Club</a></li>
+        <li><a href="#equipes">Équipes</a></li>
+        <li><a href="#actualites">Calendrier</a></li>
+        <li><a href="#actus">Actus</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#partenaires">Partenaires</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a href="#rejoindre" class="btn btn-gold nav-cta">Rejoindre le club</a>
+
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="accueil">
+    <div class="hero-bg" aria-hidden="true">
+      <svg class="hero-ball" viewBox="0 0 200 120" aria-hidden="true">
+        <ellipse cx="100" cy="60" rx="95" ry="55" fill="none" stroke="#0048dc" stroke-width="2"/>
+      </svg>
+      <div class="hero-shine"></div>
+    </div>
+    <div class="container hero-inner">
+      <p class="eyebrow" data-contenu="hero_eyebrow">Amicale Laïque Echirolles Rugby — Depuis 1970 au cœur d'Echirolles</p>
+      <h1 class="hero-title">
+        <span data-contenu="hero_titre_1">La mêlée est</span>
+        <span class="hero-title-accent" data-contenu="hero_titre_2">une famille.</span>
+      </h1>
+      <p class="hero-sub" data-contenu="hero_sous_titre">École de rugby, seniors, féminines &amp; loisirs : un club, un maillot, une ambiance de troisième mi-temps qui ne s'arrête jamais.</p>
+      <div class="hero-actions">
+        <a href="#rejoindre" class="btn btn-blue">Nous rejoindre</a>
+        <a href="#actualites" class="btn btn-outline">Voir le calendrier</a>
+      </div>
+      <a href="https://share.google/hGuMm2c8o27F76ZjX" target="_blank" rel="noopener" class="rating-badge">
+        <span class="rating-stars" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.2-5.4 3.2 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.2-5.4 3.2 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.2-5.4 3.2 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.2-5.4 3.2 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.2-5.4 3.2 1.3-6-4.6-4.1 6.1-.6z" fill="currentColor"/></svg>
+        </span>
+        <strong>4,6/5</strong> sur Google · 76 avis
+      </a>
+      <ul class="hero-stats">
+        <li><strong>1970</strong><span>Année de fondation du club</span></li>
+        <li><strong>6+</strong><span>Catégories, de l'école de rugby aux seniors</span></li>
+        <li><strong>100%</strong><span>Convivialité &amp; troisième mi-temps</span></li>
+      </ul>
+    </div>
+    <a href="#club" class="scroll-cue" aria-label="Découvrir le club">
+      <span></span> Découvrir le club
+    </a>
+  </section>
+
+  <!-- ============ LE CLUB ============ -->
+  <section class="club" id="club">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Le Club</p>
+        <h2 data-contenu="club_titre">L'esprit pub, les valeurs du rugby</h2>
+        <p class="section-lead" data-contenu="club_texte">Chez l'A.L.E. Rugby, on aime le jeu franc, les longues tables de troisième mi-temps et le maillot qu'on ne quitte jamais vraiment. Une amicale laïque avant tout : ouverte à tous, du premier pas sur le pré à la retraite sportive.</p>
+      </div>
+
+      <div class="pub-panel">
+        <blockquote class="pub-quote">
+          <span class="quote-mark">“</span>
+          <span data-contenu="pub_quote">Ici, on ne recrute pas des joueurs. On accueille des personnes qui repartent avec une deuxième famille.</span>
+          <footer>— Le bureau de l'Amicale Laïque Echirolles Rugby</footer>
+        </blockquote>
+      </div>
+
+      <div class="values-grid" id="values-grid">
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 4 L44 12 V24 C44 34 36 42 24 44 C12 42 4 34 4 24 V12 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 16 L28 24 L24 32 L20 24 Z" fill="currentColor"/></svg>
+          </div>
+          <h3>Combativité</h3>
+          <p>On ne lâche rien sur le terrain, jusqu'à la dernière minute et au dernier mètre.</p>
+        </article>
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="16" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 42 C4 32 10 28 16 28 C22 28 28 32 28 42" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 42 C22 32 26 28 32 28 C38 28 44 32 44 42" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Fraternité</h3>
+          <p>Une amicale laïque avant tout : la porte du club reste ouverte à toutes et tous.</p>
+        </article>
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 6 L28 20 L42 20 L31 29 L35 43 L24 34 L13 43 L17 29 L6 20 L20 20 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Respect</h3>
+          <p>De l'arbitre, de l'adversaire, du maillot : les fondations du rugby depuis toujours.</p>
+        </article>
+        <article class="value-card">
+          <div class="value-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M10 30 V16 H38 V30" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 30 H42 L38 40 H10 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="24" y1="16" x2="24" y2="8" stroke="currentColor" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Convivialité</h3>
+          <p>La troisième mi-temps n'est pas une option : c'est une institution au club-house.</p>
+        </article>
+      </div>
+
+      <!-- ---- Mot du président ---- -->
+      <div class="president-block">
+        <div class="president-portrait" aria-hidden="true" id="president-initiales">PC</div>
+        <div class="president-text">
+          <p class="kicker">Le mot du président</p>
+          <blockquote data-contenu="president_texte">
+            Prêt à lancer cette nouvelle saison de l'Amicale Laïque Echirolles Rugby, notre Président Philippe Chorier, qui vient d'être reconduit pour un nouveau mandat avec son bureau directeur, présente ses ambitions pour le club.
+          </blockquote>
+          <span class="president-signature"><span data-contenu="president_nom">Philippe Chorier</span> — Président de l'A.L.E. Rugby</span>
+        </div>
+      </div>
+
+      <!-- ---- Histoire ---- -->
+      <div class="histoire-block">
+        <div class="histoire-text">
+          <p class="kicker">Notre histoire</p>
+          <h3 data-contenu="histoire_titre">Un club du Bassin Grenoblois, fondé en 1970</h3>
+          <p data-contenu="histoire_para1">Le club de l'Amicale Laïque Echirolles Rugby a été fondé en 1970 par trois personnes, dont Edmond Racca, emblématique personnalité du monde du rugby et de la ville d'Echirolles. Basé dans le quartier de la Commanderie, l'actuel stade de l'ALE Rugby porte d'ailleurs son nom.</p>
+          <p data-contenu="histoire_para2">Situé tout proche du club de rugby phare de Grenoble, l'ALE Rugby évolue en Ligue Auvergne Rhône-Alpes au niveau régional et a connu des montées en Fédérale 3 à plusieurs reprises dans son histoire — la dernière en date lors de la saison 2013-2014.</p>
+          <p data-contenu="histoire_para3">C'est aussi un club formateur, avec une école de rugby labellisée 2 étoiles par la FFR, pourvoyeuse de joueuses, joueurs et arbitres de haut niveau : Julien Puricelli (LOU Rugby), Romain Taofifenua (Équipe de France et Racing 92), Sébastien Taofifenua (LOU Rugby), Lucas Dupont (FC Grenoble), Hugo Dupont (USBPA), Laetitia Bobo (Équipe de France, Toulouse et Melbourne Rebels), Benoit Rousselet (arbitre Top 14), Lilian Rossi (FC Grenoble) et Yanis Gimenez (Niort Rugby), entre autres.</p>
+        </div>
+        <ul class="histoire-stats">
+          <li><strong>1970</strong><span>Année de fondation</span></li>
+          <li><strong>Fédérale 3</strong><span>Meilleur niveau atteint (2013-2014)</span></li>
+          <li><strong>2★</strong><span>École de rugby labellisée FFR</span></li>
+        </ul>
+      </div>
+
+      <!-- ---- Palmarès ---- -->
+      <div class="palmares-block">
+        <p class="kicker center">Palmarès</p>
+        <h3 class="palmares-title">Les titres du club</h3>
+        <ul class="palmares-liste" id="palmares-liste">
+          <li><span class="palmares-annee">2026</span>Champion des Alpes Régionale 2 U19</li>
+          <li><span class="palmares-annee">2025</span>Champion des Cagoulins</li>
+          <li><span class="palmares-annee">2018</span>Champion des Alpes Juniors « Balandrade »</li>
+          <li><span class="palmares-annee">2012</span>L'équipe Réserve devient Championne des Alpes Réserve Honneur</li>
+          <li><span class="palmares-annee">2010</span>Vice-champion des Alpes — qualification pour le championnat de France de Fédérale 3</li>
+          <li><span class="palmares-annee">2008</span>Champion des Alpes et demi-finaliste du championnat de France de Promotion d'Honneur</li>
+          <li><span class="palmares-annee">2001</span>Champion des Alpes « Honneur » (déjà en 1982)</li>
+          <li><span class="palmares-annee">2000</span>Champion des Alpes « Promotion d'Honneur » (à nouveau en 2008)</li>
+          <li><span class="palmares-annee">1999</span>Champion des Alpes « Première Série »</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORGANIGRAMME ============ -->
+  <section class="organigramme" id="organigramme">
+    <div class="container">
+      <div class="section-head light">
+        <p class="kicker kicker-light">Organigramme</p>
+        <h2>Les personnes qui font vivre le club</h2>
+        <p class="section-lead">Dirigeants, salariés et encadrants bénévoles de chaque catégorie.</p>
+      </div>
+
+      <div class="organigramme-groupes" id="organigramme-groupes">
+        <div class="organigramme-groupe">
+          <h3>Bureau</h3>
+          <ul class="organigramme-liste">
+            <li><strong>Philippe Chorier</strong><span>Président</span><a href="mailto:philippe.chorier26@gmail.com">philippe.chorier26@gmail.com</a><a href="tel:+33632459083">06 32 45 90 83</a></li>
+            <li><strong>Linda Decock</strong><span>Vice-présidente / Vice-trésorière</span><a href="mailto:lindadecock@hotmail.com">lindadecock@hotmail.com</a><a href="tel:+33662282273">06 62 28 22 73</a></li>
+            <li><strong>Mathilde Boisserenq</strong><span>Trésorière</span><a href="mailto:mathildeb1610@gmail.com">mathildeb1610@gmail.com</a><a href="tel:+33629624263">06 29 62 42 63</a></li>
+            <li><strong>Isabelle Bréan Lopez</strong><span>Secrétaire générale</span><a href="mailto:isa.breanlopez0675@gmail.com">isa.breanlopez0675@gmail.com</a><a href="tel:+33661499013">06 61 49 90 13</a></li>
+            <li><strong>Laurie Joffre</strong><span>Responsable communication et photographe</span><a href="mailto:lauriejoffre@orange.fr">lauriejoffre@orange.fr</a><a href="tel:+33689239712">06 89 23 97 12</a></li>
+          </ul>
+        </div>
+
+        <div class="organigramme-groupe">
+          <h3>Salariés</h3>
+          <ul class="organigramme-liste">
+            <li><strong>Baptiste Cepeda</strong><span>Service civique</span><a href="tel:+33769624381">07 69 62 43 81</a></li>
+            <li><strong>Léticia Lopez</strong><span>Alternante NTC (marketing &amp; événementiel sportif)</span><a href="mailto:leticia.bl3108@gmail.com">leticia.bl3108@gmail.com</a><a href="tel:+33698939340">06 98 93 93 40</a></li>
+            <li><strong>Quentin Vigne</strong><span>Alternant BPJEPS</span><a href="mailto:quentin.vigne38@gmail.com">quentin.vigne38@gmail.com</a><a href="tel:+33783861670">07 83 86 16 70</a></li>
+          </ul>
+        </div>
+
+        <div class="organigramme-groupe">
+          <h3>École de Rugby</h3>
+          <ul class="organigramme-liste">
+            <li><strong>Michel Pellerin</strong><span>Responsable EDR</span><a href="mailto:pellerin.michel@neuf.fr">pellerin.michel@neuf.fr</a><a href="tel:+33680025907">06 80 02 59 07</a></li>
+            <li><strong>Thierry Cepeda</strong><span>Responsable EDR</span><a href="mailto:thierry.cepeda@gmail.com">thierry.cepeda@gmail.com</a><a href="tel:+33698785259">06 98 78 52 59</a></li>
+            <li><strong>Mickael Brun</strong><span>Référent Baby / U6</span><a href="mailto:mbrun6211@gmail.com">mbrun6211@gmail.com</a><a href="tel:+33616637888">06 16 63 78 88</a></li>
+            <li><strong>Johan Decock</strong><span>Référent U8</span><a href="tel:+33651833354">06 51 83 33 54</a></li>
+            <li><strong>Farid Bensalem</strong><span>Référent U12</span><a href="tel:+33684101256">06 84 10 12 56</a></li>
+            <li><strong>Sébastien Lardenois</strong><span>Référent U14</span><a href="mailto:seb.lard1@gmail.com">seb.lard1@gmail.com</a><a href="tel:+33675200376">06 75 20 03 76</a></li>
+          </ul>
+        </div>
+
+        <div class="organigramme-groupe">
+          <h3>Catégorie jeunes U16</h3>
+          <ul class="organigramme-liste">
+            <li><strong>Mehdi Aziz</strong><span>Entraîneur avant</span><a href="tel:+33633827773">06 33 82 77 73</a></li>
+          </ul>
+        </div>
+
+        <div class="organigramme-groupe">
+          <h3>Catégorie jeunes U19</h3>
+          <ul class="organigramme-liste">
+            <li><strong>Lucas Romero</strong><span>Référent U19</span><a href="mailto:11romerolucas@gmail.com">11romerolucas@gmail.com</a><a href="tel:+33617535143">06 17 53 51 43</a></li>
+            <li><strong>Giuseppe « Jo » Geronimo</strong><span>Entraîneur avant</span><a href="mailto:jojo_geronimo@msn.com">jojo_geronimo@msn.com</a><a href="tel:+33683440006">06 83 44 00 06</a></li>
+          </ul>
+        </div>
+
+        <div class="organigramme-groupe">
+          <h3>Seniors</h3>
+          <ul class="organigramme-liste">
+            <li><strong>Jean-Yves Morel</strong><span>Référent seniors</span><a href="mailto:jean-yves.morel@eaudegrenoble.fr">jean-yves.morel@eaudegrenoble.fr</a><a href="tel:+33612320637">06 12 32 06 37</a></li>
+            <li><strong>Quentin Vigne</strong><span>Référent seniors — entraîneur arrière</span><a href="mailto:quentin.vigne38@gmail.com">quentin.vigne38@gmail.com</a><a href="tel:+33783861670">07 83 86 16 70</a></li>
+            <li><strong>Fabien Meynaud</strong><span>Entraîneur réserve</span><a href="mailto:fabienmeynaud@hotmail.com">fabienmeynaud@hotmail.com</a><a href="tel:+33676755922">06 76 75 59 22</a></li>
+            <li><strong>Romain Paquet</strong><span>Entraîneur avant réserve</span><a href="mailto:romainpaquet38@gmail.com">romainpaquet38@gmail.com</a><a href="tel:+33665604392">06 65 60 43 92</a></li>
+            <li><strong>Jérôme Vernay</strong><span>Entraîneur</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EQUIPES ============ -->
+  <section class="teams" id="equipes">
+    <div class="container">
+      <div class="section-head light">
+        <p class="kicker kicker-light">Nos Équipes</p>
+        <h2>Du premier essai à la légende du club</h2>
+        <p class="section-lead">Cinq catégories, un seul club. Chaque joueuse et joueur trouve sa place, quel que soit l'âge ou le niveau.</p>
+      </div>
+
+      <div class="teams-grid" id="teams-grid">
+        <a class="team-card" href="equipe.html?cat=ecole-de-rugby">
+          <span class="team-number">Baby–U14</span>
+          <h3>École de Rugby</h3>
+          <p>De Baby (dès 3 ans) à U14/F15, l'apprentissage du jeu et du plaisir dans la bonne humeur, encadré par des éducateurs diplômés. École labellisée 2 étoiles FFR.</p>
+          <span class="team-card-cta">Voir la fiche complète →</span>
+        </a>
+        <a class="team-card team-card-entente" href="equipe.html?cat=cadets-juniors">
+          <span class="team-number">U16–U19</span>
+          <h3>Cadets &amp; Juniors</h3>
+          <p>La montée en puissance : intensité, technique et esprit d'équipe pour préparer la relève, en entente avec le XV du Drac.</p>
+          <div class="entente-badge">
+            <img src="assets/logo-xv-du-drac.jpg" alt="XV du Drac" loading="lazy">
+            <span>Entente U16 / U19<br>XV du Drac</span>
+          </div>
+          <span class="team-card-cta">Voir la fiche complète →</span>
+        </a>
+        <a class="team-card featured" href="equipe.html?cat=seniors">
+          <span class="team-number">SEN</span>
+          <h3>Seniors</h3>
+          <p>Le fer de lance du club le week-end en Régionale 2, portant fièrement les couleurs bleu et or d'Echirolles — équipe 1 et équipe Réserve.</p>
+          <span class="team-card-cta">Voir la fiche complète →</span>
+        </a>
+        <a class="team-card" href="equipe.html?cat=feminines">
+          <span class="team-number">F15</span>
+          <h3>Féminines</h3>
+          <p>Un rugby en plein essor à l'ALE, avec un nombre croissant de filles qui pratiquent, de l'école de rugby jusqu'en catégorie F15.</p>
+          <span class="team-card-cta">Voir la fiche complète →</span>
+        </a>
+        <a class="team-card" href="equipe.html?cat=echigaulois">
+          <span class="team-number">LOISIR</span>
+          <h3>Les Échigaulois</h3>
+          <p>Rugby loisir avec plaquage, sans la pression du résultat, tous les lundis de 19h à 21h — les anciens et les amateurs de troisième mi-temps gardent la flamme sous ce nom bien trouvé.</p>
+          <span class="team-card-cta">Voir la fiche complète →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALENDRIER / ACTUALITES ============ -->
+  <section class="fixtures" id="actualites">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Calendrier</p>
+        <h2>Les prochains rendez-vous</h2>
+        <p class="section-lead">Le calendrier officiel, synchronisé en direct depuis Mon Club House FFR — toujours à jour, sans double saisie.</p>
+      </div>
+
+      <div class="calendar-frame">
+        <div class="calendar-frame-bezel">
+          <span class="calendar-led" aria-hidden="true"></span>
+          <span>Calendrier &amp; résultats — en direct</span>
+        </div>
+        <iframe
+          class="calendar-iframe"
+          src="https://monclubhouse.ffr.fr/clubs/amicale-laique-echirolles/calendrier-resultats"
+          title="Calendrier et résultats — Amicale Laïque Echirolles Rugby (Mon Club House FFR)"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+          Votre navigateur n'affiche pas ce calendrier intégré. <a href="https://monclubhouse.ffr.fr/clubs/amicale-laique-echirolles/calendrier-resultats">Consultez-le directement sur Mon Club House</a>.
+        </iframe>
+      </div>
+      <a href="https://monclubhouse.ffr.fr/clubs/amicale-laique-echirolles/calendrier-resultats" target="_blank" rel="noopener" class="testimonials-link">Voir le calendrier en plein écran sur Mon Club House →</a>
+    </div>
+  </section>
+
+  <!-- ============ ACTUS ============ -->
+  <section class="actus" id="actus">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Actus &amp; réseaux</p>
+        <h2>Ce qui se passe au club</h2>
+        <p class="section-lead">Les dernières actualités publiées par le bureau, et nos réseaux sociaux en direct.</p>
+      </div>
+
+      <div id="actus-liste" class="actus-grid">
+        <p class="actus-chargement">Chargement des actualités…</p>
+      </div>
+
+      <div class="social-embeds">
+        <div class="social-embed-col">
+          <h3>Facebook</h3>
+          <iframe
+            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fechirollesrugby%2F&tabs=timeline&width=340&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+            width="340" height="500" class="social-embed-frame" style="border:none;overflow:hidden"
+            scrolling="no" frameborder="0" allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            title="Page Facebook — Amicale Laïque Echirolles Rugby">
+          </iframe>
+        </div>
+        <div class="social-embed-col">
+          <h3>Instagram</h3>
+          <!-- INSTAGRAM_WIDGET_ICI : remplacer ce bloc par le code fourni par lightwidget.com (voir guide administrateur) -->
+          <div class="social-embed-placeholder">
+            <p>Flux Instagram à configurer.</p>
+            <p>Voir le guide administrateur, section "Activer le flux Instagram".</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERIE ============ -->
+  <section class="galerie" id="galerie">
+    <div class="container">
+      <div class="section-head light">
+        <p class="kicker kicker-light">Galerie</p>
+        <h2>Nos matchs en images</h2>
+        <p class="section-lead">Les albums photos du club, match par match. Cliquez sur un album pour le parcourir.</p>
+      </div>
+
+      <div class="video-embed">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/0YqzqRpj7_E"
+          title="Vidéo — Amicale Laïque Echirolles Rugby"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div id="galerie-liste" class="galerie-grid">
+        <p class="actus-chargement">Chargement des albums…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIGHTBOX GALERIE (masquée par défaut) ============ -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="lightbox-fermer" class="lightbox-fermer" aria-label="Fermer la galerie">✕</button>
+    <h3 id="lightbox-titre" class="lightbox-titre"></h3>
+    <div id="lightbox-photos" class="lightbox-photos"></div>
+  </div>
+
+  <!-- ============ AVIS ============ -->
+  <section class="testimonials" id="avis">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Ils en parlent mieux que nous</p>
+        <h2>4,6/5 sur 76 avis Google</h2>
+        <p class="section-lead">Des familles, des joueurs et des adversaires de passage : voici ce qu'on dit du club et du Stade de la Commanderie.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <figure class="testimonial-card">
+          <blockquote>« Un club accueillant où notre enfant progresse depuis quelques années. Le staff est bienveillant et sait accompagner les enfants tout au long de leur progression. Excellente ambiance. »</blockquote>
+          <figcaption>Jérôme C. <span>· Avis Google</span></figcaption>
+        </figure>
+        <figure class="testimonial-card">
+          <blockquote>« Club dynamique qui n'hésite pas à mouiller le maillot pour soutenir des causes comme Octobre Rose. »</blockquote>
+          <figcaption>Isa C. <span>· Avis Google</span></figcaption>
+        </figure>
+        <figure class="testimonial-card">
+          <blockquote>« Club de cœur, où le rugby est enseigné avec plaisir. »</blockquote>
+          <figcaption>Corinne F. <span>· Avis Google</span></figcaption>
+        </figure>
+        <figure class="testimonial-card">
+          <blockquote>« Lieu très convivial et idéal pour des matchs de rugby. Terrain bien entretenu. »</blockquote>
+          <figcaption>Raoul U. &amp; Gisèle R. <span>· Avis Google</span></figcaption>
+        </figure>
+      </div>
+
+      <a href="https://share.google/hGuMm2c8o27F76ZjX" target="_blank" rel="noopener" class="testimonials-link">Lire tous les avis sur Google →</a>
+    </div>
+  </section>
+
+  <!-- ============ REJOINDRE ============ -->
+  <section class="join" id="rejoindre">
+    <div class="container join-inner">
+      <div class="join-text">
+        <p class="kicker kicker-light">Rejoindre le club</p>
+        <h2>Prêt·e à enfiler le maillot bleu et or ?</h2>
+        <p class="section-lead" data-contenu="rejoindre_texte">Porté par une équipe de bénévoles toujours disponibles, l'A.L.E. Rugby s'engage à vous faire vivre des souvenirs inoubliables durant vos années de rugby. Inscriptions ouvertes toute l'année, pour toutes les catégories.</p>
+        <ul class="join-list">
+          <li>Licence FFR &amp; certificat médical requis</li>
+          <li>Aides au financement de la licence disponibles</li>
+          <li>Créneaux adaptés à chaque catégorie d'âge</li>
+        </ul>
+        <p class="join-signature" data-contenu="rejoindre_signature">Alors rejoignez les Écureuils d'Echirolles ! Allez'Chirolles 🏉</p>
+        <a href="documents.html" class="btn btn-gold">Demander une inscription</a>
+      </div>
+      <div class="join-card">
+        <div class="jersey">
+          <svg viewBox="0 0 200 220" aria-hidden="true">
+            <path d="M40 20 L80 6 C86 18 114 18 120 6 L160 20 L180 55 L155 70 L150 210 H50 L45 70 L20 55 Z" fill="#0048dc" stroke="#071233" stroke-width="3"/>
+            <path d="M40 20 L80 6 C86 18 114 18 120 6 L160 20 L152 44 L120 30 L120 42 H80 V30 L48 44 Z" fill="#071233"/>
+            <text x="100" y="140" text-anchor="middle" font-family="Oswald, sans-serif" font-size="64" font-weight="700" fill="#c9a227">8</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INFOS PRATIQUES ============ -->
+  <section class="infos-pratiques" id="infos-pratiques">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Infos pratiques</p>
+        <h2>Tarifs &amp; horaires d'entraînement</h2>
+        <p class="section-lead">Tout ce qu'il faut savoir avant de nous rejoindre. Le club propose des aides au financement de la licence — contactez le bureau pour en savoir plus.</p>
+      </div>
+
+      <div class="infos-grid">
+        <div class="tarifs-panel">
+          <h3>Tarifs de la licence</h3>
+          <table class="tarifs-table">
+            <tbody id="tarifs-tbody">
+              <tr><td>Baby's</td><td>80 €</td></tr>
+              <tr><td>U6</td><td>110 €</td></tr>
+              <tr><td>U8 / U10</td><td>170 €</td></tr>
+              <tr><td>U12 / U14 / F15</td><td>180 €</td></tr>
+              <tr><td>U16-U19</td><td>200 €</td></tr>
+              <tr><td>Senior</td><td>230 €</td></tr>
+              <tr><td>Échigaulois</td><td>110 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="horaires-panel">
+          <h3>Créneaux d'entraînement</h3>
+          <div class="horaires-scroll">
+            <table class="horaires-table">
+              <thead>
+                <tr><th>Catégorie</th><th>Jour</th><th>Horaire</th><th>Lieu</th></tr>
+              </thead>
+              <tbody id="horaires-tbody">
+                <tr><td>Seniors +18 ans</td><td>Mardi</td><td>19h00–21h00</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>Seniors +18 ans</td><td>Jeudi</td><td>19h00–21h00</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>U19</td><td>Mardi</td><td>18h30–20h30</td><td>Stade Jean Beauvallet, Seyssins</td></tr>
+                <tr><td>U19</td><td>Vendredi</td><td>18h30–20h30</td><td>Stade Pablo Picasso</td></tr>
+                <tr><td>U16</td><td>Lundi</td><td>18h30–20h00</td><td>Stade Jean Beauvallet, Seyssins</td></tr>
+                <tr><td>U16</td><td>Vendredi</td><td>18h30–20h00</td><td>Stade Pablo Picasso ou Stade Municipal (Saint-Égrève)</td></tr>
+                <tr><td>École de rugby U14/F15</td><td>Mercredi</td><td>18h00–19h30</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>École de rugby U14/F15</td><td>Samedi</td><td>10h30–12h30</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>École de rugby U12</td><td>Mardi</td><td>17h30–19h00</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>École de rugby U12</td><td>Samedi</td><td>10h00–12h00</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>École de rugby U10</td><td>Mardi</td><td>17h30–19h00</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>École de rugby U10</td><td>Samedi</td><td>10h00–12h00</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>École de rugby U8</td><td>Mardi</td><td>17h30–19h00</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>École de rugby U8</td><td>Samedi</td><td>10h00–11h30</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>École de rugby U6</td><td>Samedi</td><td>11h00–12h00</td><td>2 Rue Paul Cézanne</td></tr>
+                <tr><td>Baby Rugby</td><td>Samedi</td><td>10h00–10h45</td><td>Stade Edmond Racca</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTENAIRES ============ -->
+  <section class="sponsors" id="partenaires">
+    <div class="container">
+      <p class="kicker center">Ils soutiennent le club</p>
+      <p class="sponsors-intro">Depuis de nombreuses années, notre club est soutenu par des partenaires que nous sommes fiers de compter parmi nos soutiens.</p>
+      <div class="sponsors-grid" id="sponsors-grid">
+        <div class="sponsor-card"><strong>Intermarché</strong></div>
+        <div class="sponsor-card"><strong>TDMI</strong><span>Démolition</span></div>
+        <div class="sponsor-card"><strong>PI Group</strong><span>Accompagnement d'entreprises</span></div>
+        <div class="sponsor-card"><strong>Auto Dauphiné</strong></div>
+        <div class="sponsor-card"><strong>Rex-Rotary</strong><span>Impression &amp; sécurité informatique</span></div>
+        <div class="sponsor-card"><strong>La Furieuse</strong><span>Brasserie iséroise</span></div>
+        <div class="sponsor-card"><strong>Immoprêt</strong><span>Courtier en prêt immobilier</span></div>
+        <div class="sponsor-card"><strong>D.E.N.M.S</strong><span>Entreprise de nettoyage</span></div>
+        <div class="sponsor-card"><strong>Riondet</strong><span>Marquage &amp; sérigraphie</span></div>
+        <div class="sponsor-card"><strong>Azur Adhésifs</strong><span>Imprimerie</span></div>
+        <div class="sponsor-card"><strong>La Table des Pirates</strong><span>Parc de jeux</span></div>
+        <div class="sponsor-card"><strong>Défis Pirates</strong><span>Jeu d'aventure</span></div>
+        <div class="sponsor-card"><strong>Faure Transport</strong><span>Cars Faure — déplacements scolaires &amp; sportifs</span></div>
+        <div class="sponsor-card"><strong>Loiodice</strong><span>Vitrier-miroitier, 3 générations</span></div>
+        <div class="sponsor-card"><strong>Le Pétrin de Papi</strong><span>Boulangerie</span></div>
+        <div class="sponsor-card"><strong>Macron Sports</strong><span>Équipementier officiel</span></div>
+        <div class="sponsor-card"><strong>Vinay Matériel</strong><span>Groupe COFAQ</span></div>
+        <div class="sponsor-card"><strong>DTE Ingénierie</strong><span>Études thermiques &amp; génie climatique</span></div>
+        <div class="sponsor-card"><strong>Crédit Mutuel</strong></div>
+        <div class="sponsor-card"><strong>McDonald's</strong><span>Échirolles Centre-ville</span></div>
+        <div class="sponsor-card"><strong>PIC Maintenance</strong><span>Maintenance industrielle</span></div>
+        <div class="sponsor-card"><strong>POMO Hotels</strong><span>Hôtel-restaurant 4 étoiles</span></div>
+        <div class="sponsor-card"><strong>EFOR Group</strong><span>Grenoble</span></div>
+        <div class="sponsor-card"><strong>Les 3 Brasseurs</strong><span>Échirolles</span></div>
+      </div>
+      <p class="sponsors-cta">Envie de devenir partenaire du club ? <a href="#contact">Contactez le bureau</a> ou <a href="documents.html">téléchargez notre plaquette partenaires</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo-club.png" alt="Amicale Laïque Echirolles Rugby" class="crest crest-footer">
+      <p>Amicale Laïque Echirolles Rugby<br>Stade de la Commanderie, Echirolles</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Le Club</h4>
+      <ul>
+        <li><a href="#club">Notre histoire</a></li>
+        <li><a href="#organigramme">Organigramme</a></li>
+        <li><a href="documents.html">Documents</a></li>
+        <li><a href="#equipes">Nos équipes</a></li>
+        <li><a href="#actualites">Calendrier</a></li>
+        <li><a href="#rejoindre">Rejoindre le club</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>Stade de la Commanderie<br>2 Rue Paul Cézanne, 38130 Échirolles</li>
+        <li><a href="mailto:sec.ale.rugby@gmail.com">sec.ale.rugby@gmail.com</a></li>
+        <li><a href="tel:+33476225455">04 76 22 54 55</a> <span class="contact-note">(secrétariat)</span></li>
+        <li><a href="tel:+33617535143">06 17 53 51 43</a> <span class="contact-note">(contact direct)</span></li>
+        <li><a href="https://share.google/hGuMm2c8o27F76ZjX" target="_blank" rel="noopener">Voir l'itinéraire</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Suivez-nous</h4>
+      <div class="social-row">
+        <a href="https://www.facebook.com/echirollesrugby/?locale=fr_FR" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.instagram.com/ale_rugby38/" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <p>© <span id="year"></span> Amicale Laïque Echirolles Rugby. Tous droits réservés.</p>
+    <p class="footer-tag">Allez l'A.L.E. !</p>
+    <a href="admin/index.html" class="footer-admin-link">Administration</a>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Retour en haut">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/actualites.js"></script>
+<script src="js/galerie.js"></script>
+<script src="js/contenu.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
