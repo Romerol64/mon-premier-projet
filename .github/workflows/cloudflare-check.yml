@@ -1,9 +1,5 @@
 name: Verifier Cloudflare
 
-# Tache manuelle (pas planifiee) pour verifier que le token Cloudflare
-# fonctionne et lister les projets Cloudflare Pages existants sur le
-# compte, en vue de la migration de l'hebergement.
-
 on:
   workflow_dispatch:
 
@@ -11,16 +7,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Verifier le token
+      - name: Lister les projets Pages
         run: |
-          curl -sS "https://api.cloudflare.com/client/v4/user/tokens/verify" \
-            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
-            -H "Content-Type: application/json"
-          echo
-
-      - name: Lister les comptes
-        run: |
-          curl -sS "https://api.cloudflare.com/client/v4/accounts" \
+          curl -sS "https://api.cloudflare.com/client/v4/accounts/f03fdd257e56ef4ca45d4dfb0fcb0614/pages/projects" \
             -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
             -H "Content-Type: application/json"
           echo
