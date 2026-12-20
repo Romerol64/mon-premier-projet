@@ -7,9 +7,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Contenu reel servi par le Worker
+      - name: Lister les zones (domaines)
         run: |
-          curl -sS -o reponse.html -w "HTTP %{http_code}\n" "https://mon-premier-projet.fcgrugby.workers.dev/"
-          echo "--- 300 premiers caracteres ---"
-          head -c 300 reponse.html
+          curl -sS "https://api.cloudflare.com/client/v4/zones?name=ale-rugby.fr" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -H "Content-Type: application/json"
           echo
