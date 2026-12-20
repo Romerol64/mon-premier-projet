@@ -7,7 +7,13 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Lister les projets Pages
+      - name: Details du Worker mon-premier-projet
+        run: |
+          curl -sS "https://api.cloudflare.com/client/v4/accounts/f03fdd257e56ef4ca45d4dfb0fcb0614/workers/services/mon-premier-projet" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -H "Content-Type: application/json"
+          echo
+      - name: Projets Pages (re-verification)
         run: |
           curl -sS "https://api.cloudflare.com/client/v4/accounts/f03fdd257e56ef4ca45d4dfb0fcb0614/pages/projects" \
             -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
